@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playfair Cipher | CryptoLab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <a href="#home" class="logo">
+            <span class="logo-icon">⬡</span>
+            CRYPTO<span>LAB</span>
+        </a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#cipher">Encryption</a>
+            <a href="#matrix">Matrix</a>
+            <a href="#working">How It Works</a>
+            <a href="#attack">Attack Lab</a>
+        </nav>
+
+        <a href="#cipher" class="nav-btn">Launch Tool ↗</a>
+
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                <span class="status-dot"></span>
+                INFORMATION SECURITY PROJECT
+            </div>
+
+            <h1>
+                The Art of<br>
+                <span>Secret Communication.</span>
+            </h1>
+
+            <p>
+                Discover classical cryptography through the
+                Playfair Cipher. Encrypt messages, explore
+                encryption rules and understand cryptanalysis.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#cipher" class="primary-btn">
+                    Start Encrypting →
+                </a>
+
+                <a href="#about" class="secondary-btn">
+                    Explore Project
+                </a>
+
+            </div>
+
+            <div class="hero-stats">
+
+                <div>
+                    <h3>5 × 5</h3>
+                    <p>Key Matrix</p>
+                </div>
+
+                <div>
+                    <h3>02</h3>
+                    <p>Letters per Pair</p>
+                </div>
+
+                <div>
+                    <h3>03</h3>
+                    <p>Encryption Rules</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="visual-card">
+
+                <div class="visual-top">
+                    <span>ENCRYPTION MATRIX</span>
+                    <span class="live">● ACTIVE</span>
+                </div>
+
+                <div class="visual-grid">
+                    <span>M</span><span>O</span><span>N</span><span>A</span><span>R</span>
+                    <span>C</span><span>H</span><span>Y</span><span>B</span><span>D</span>
+                    <span>E</span><span>F</span><span>G</span><span>I</span><span>K</span>
+                    <span>L</span><span>P</span><span>Q</span><span>S</span><span>T</span>
+                    <span>U</span><span>V</span><span>W</span><span>X</span><span>Z</span>
+                </div>
+
+                <div class="visual-bottom">
+                    <span>CLASSICAL CRYPTOGRAPHY</span>
+                    <span>25 CHARACTERS</span>
+                </div>
+
+            </div>
+
+            <div class="floating-tag">
+                <span>✦</span> Secure Learning Environment
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">01 — INTRODUCTION</span>
+
+            <h2>Understanding <span>Playfair Cipher</span></h2>
+
+            <p>
+                A classical encryption technique that transforms
+                plaintext into ciphertext using pairs of letters.
+            </p>
+
+        </div>
+
+        <div class="about-grid">
+
+            <div class="about-main">
+
+                <div class="about-icon">⌘</div>
+
+                <h3>What is Playfair Cipher?</h3>
+
+                <p>
+                    Playfair Cipher is a symmetric encryption
+                    technique invented by Charles Wheatstone
+                    in 1854 and promoted by Lord Playfair.
+                </p>
+
+                <p>
+                    It uses a 5 × 5 matrix generated from a
+                    secret keyword. The letters I and J share
+                    one position in the matrix.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+                <span>01</span>
+                <h3>Symmetric Encryption</h3>
+                <p>The same secret key is used for encryption and decryption.</p>
+            </div>
+
+            <div class="feature-card">
+                <span>02</span>
+                <h3>Digraph Encryption</h3>
+                <p>Two plaintext letters are processed together.</p>
+            </div>
+
+            <div class="feature-card">
+                <span>03</span>
+                <h3>5 × 5 Matrix</h3>
+                <p>A keyword generates the encryption matrix.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ENCRYPTION TOOL -->
+    <section id="cipher" class="section tool-section">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">02 — INTERACTIVE TOOL</span>
+
+            <h2>Encryption <span>Studio</span></h2>
+
+            <p>
+                Transform your messages using the Playfair
+                encryption algorithm.
+            </p>
+
+        </div>
+
+        <div class="tool-layout">
+
+            <div class="tool-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="panel-label">MESSAGE PROCESSOR</span>
+                        <h3>Enter Your Data</h3>
+                    </div>
+
+                    <span class="tool-icon">⌘</span>
+                </div>
+
+                <label for="key">SECRET KEY</label>
+
+                <input
+                    type="text"
+                    id="key"
+                    placeholder="Enter keyword e.g. MONARCHY"
+                >
+
+                <label for="message">YOUR MESSAGE</label>
+
+                <textarea
+                    id="message"
+                    placeholder="Type your message here..."
+                ></textarea>
+
+                <div class="buttons">
+
+                    <button onclick="encryptText()">
+                        Encrypt Message ↗
+                    </button>
+
+                    <button onclick="decryptText()" class="decrypt-btn">
+                        Decrypt Message
+                    </button>
+
+                    <button onclick="clearFields()" class="clear">
+                        Clear
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="output-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="panel-label">PROCESSING OUTPUT</span>
+                        <h3>Result Preview</h3>
+                    </div>
+
+                    <span class="output-status">● READY</span>
+                </div>
+
+                <!-- PROCESSING LOADER -->
+                <div id="processingLoader" aria-live="polite">
+
+                    <div class="loader-spinner"></div>
+
+                    <p>Processing your message...</p>
+
+                    <div class="progress-track">
+                        <div class="progress-bar"></div>
+                    </div>
+
+                </div>
+
+                <div class="output-content">
+
+                    <span class="output-label">GENERATED OUTPUT</span>
+
+                    <div id="result" aria-live="polite">
+                        Your encrypted or decrypted message will appear here.
+                    </div>
+
+                    <!-- COPY AND DOWNLOAD BUTTONS -->
+                    <div class="output-actions">
+
+                        <button type="button" onclick="copyResult()">
+                            📋 Copy Result
+                        </button>
+
+                        <button type="button" onclick="downloadResult()">
+                            ⬇ Download Result
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="steps-box">
+
+                    <h3>Processing Steps</h3>
+
+                    <div id="stepDetails">
+                        Encryption steps will appear here.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MATRIX -->
+    <section id="matrix" class="section">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">03 — KEY GENERATION</span>
+
+            <h2>The 5 × 5 <span>Key Matrix</span></h2>
+
+            <p>
+                Generate a unique Playfair matrix using your
+                secret keyword.
+            </p>
+
+        </div>
+
+        <div class="matrix-panel">
+
+            <div class="matrix-info">
+
+                <span class="panel-label">MATRIX GENERATOR</span>
+
+                <h3>Your Encryption Grid</h3>
+
+                <p>
+                    The matrix contains 25 unique letters.
+                    I and J share one position.
+                </p>
+
+                <button onclick="generateMatrix()">
+                    Generate Matrix →
+                </button>
+
+            </div>
+
+            <div class="matrix-display-area">
+
+                <div id="matrixDisplay"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section id="working" class="section">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">04 — ALGORITHM</span>
+
+            <h2>How It <span>Works</span></h2>
+
+            <p>
+                Playfair Cipher uses three mathematical
+                substitution rules.
+            </p>
+
+        </div>
+
+        <div class="rules-grid">
+
+            <div class="rule-card">
+
+                <div class="rule-number">01</div>
+
+                <h3>Same Row Rule</h3>
+
+                <p>
+                    If both letters are in the same row,
+                    replace each with the letter immediately
+                    to its right. Wrap around when necessary.
+                </p>
+
+                <div class="rule-example">
+                    ROW → RIGHT SHIFT
+                </div>
+
+            </div>
+
+            <div class="rule-card">
+
+                <div class="rule-number">02</div>
+
+                <h3>Same Column Rule</h3>
+
+                <p>
+                    If both letters are in the same column,
+                    replace each with the letter immediately
+                    below it. Wrap around when necessary.
+                </p>
+
+                <div class="rule-example">
+                    COLUMN → DOWN SHIFT
+                </div>
+
+            </div>
+
+            <div class="rule-card">
+
+                <div class="rule-number">03</div>
+
+                <h3>Rectangle Rule</h3>
+
+                <p>
+                    If the letters form a rectangle,
+                    replace each letter with the letter
+                    in the same row and opposite column.
+                </p>
+
+                <div class="rule-example">
+                    RECTANGLE → SWAP COLUMNS
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ATTACK LAB -->
+    <section id="attack" class="section">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">05 — CRYPTANALYSIS</span>
+
+            <h2>Cryptanalysis <span>Lab</span></h2>
+
+            <p>
+                Explore weaknesses and attack techniques
+                associated with classical encryption.
+            </p>
+
+        </div>
+
+        <div class="attack-grid">
+
+            <div class="attack-card">
+
+                <div class="attack-icon">⚡</div>
+
+                <span class="attack-number">ATTACK 01</span>
+
+                <h3>Brute Force Attack</h3>
+
+                <p>
+                    Understand how systematic key guessing
+                    attempts can challenge weak encryption.
+                </p>
+
+                <button onclick="showBruteForce()">
+                    Explore Attack →
+                </button>
+
+                <div id="bruteResult"></div>
+
+            </div>
+
+
+            <div class="attack-card">
+
+                <div class="attack-icon">⌕</div>
+
+                <span class="attack-number">ATTACK 02</span>
+
+                <h3>Frequency Analysis</h3>
+
+                <p>
+                    Examine the frequency of encrypted
+                    letter pairs.
+                </p>
+
+                <textarea
+                    id="frequencyInput"
+                    placeholder="Enter ciphertext..."
+                ></textarea>
+
+                <button onclick="analyzeFrequency()">
+                    Analyze Frequency →
+                </button>
+
+                <div id="frequencyResult"></div>
+
+            </div>
+
+
+            <div class="attack-card">
+
+                <div class="attack-icon">◈</div>
+
+                <span class="attack-number">ATTACK 03</span>
+
+                <h3>Known Plaintext Attack</h3>
+
+                <p>
+                    Learn how known plaintext and matching
+                    ciphertext can reveal information.
+                </p>
+
+                <button onclick="showKnownPlaintext()">
+                    Explore Attack →
+                </button>
+
+                <div id="knownResult"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SECURITY -->
+    <section id="security" class="section">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">06 — SECURITY EVALUATION</span>
+
+            <h2>Security <span>Analysis</span></h2>
+
+        </div>
+
+        <div class="security-grid">
+
+            <div class="security-card">
+                <span class="security-symbol">!</span>
+                <h3>Limitations</h3>
+                <p>
+                    Vulnerable to digraph frequency analysis,
+                    known-plaintext attacks and modern
+                    cryptanalysis.
+                </p>
+            </div>
+
+            <div class="security-card">
+                <span class="security-symbol">⌕</span>
+                <h3>Possible Attacks</h3>
+                <p>
+                    Brute-force key guessing, digraph analysis
+                    and known-plaintext analysis.
+                </p>
+            </div>
+
+            <div class="security-card">
+                <span class="security-symbol">✓</span>
+                <h3>Countermeasures</h3>
+                <p>
+                    Avoid predictable keys. For actual security,
+                    replace classical ciphers with modern
+                    authenticated encryption.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- APPLICATIONS -->
+    <section id="applications" class="section">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">07 — PRACTICAL KNOWLEDGE</span>
+
+            <h2>Historical <span>Applications</span></h2>
+
+        </div>
+
+        <div class="applications-grid">
+
+            <div class="application-card">
+                <span>01</span>
+                <h3>Military Communication</h3>
+                <p>
+                    Historically used for protecting military
+                    communications and messages.
+                </p>
+            </div>
+
+            <div class="application-card">
+                <span>02</span>
+                <h3>Historical Cryptography</h3>
+                <p>
+                    An important milestone in the development
+                    of classical encryption techniques.
+                </p>
+            </div>
+
+            <div class="application-card">
+                <span>03</span>
+                <h3>Cybersecurity Education</h3>
+                <p>
+                    Used to understand substitution,
+                    encryption and cryptanalysis concepts.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-content">
+
+            <a href="#home" class="logo">
+                ⬡ CRYPTO<span>LAB</span>
+            </a>
+
+            <p>
+                Exploring the science of secret communication.
+            </p>
+
+            <span>INFORMATION SECURITY PROJECT</span>
+
+            <div class="footer-line"></div>
+
+            <p class="copyright">
+                © 2026 Playfair Cipher Project. Educational Demonstration.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
